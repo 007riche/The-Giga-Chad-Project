@@ -5,6 +5,7 @@ import java.util.UUID;
 import org.modelmapper.ModelMapper;
 import org.modelmapper.convention.MatchingStrategies;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.appsdeveloperblog.photoapp.api.users.data.UserEntity;
@@ -15,10 +16,13 @@ import com.appsdeveloperblog.photoapp.api.users.shared.UserDTO;
 public class UserServiceImpl implements UserService {
 
     UserRepository userRepository;
+    BCryptPasswordEncoder bCryptPasswordEncoder;
 
     @Autowired
-    public UserServiceImpl(UserRepository userRepository) {
+    public UserServiceImpl(UserRepository userRepository,
+            BCryptPasswordEncoder bCryptPasswordEncoder) {
         this.userRepository = userRepository;
+        this.bCryptPasswordEncoder = bCryptPasswordEncoder;
     }
 
     @Override
@@ -27,11 +31,15 @@ public class UserServiceImpl implements UserService {
 
         userDTO.setUserId(UUID.randomUUID().toString());
 
+        // Encrypt the password, using the bBcryptEncoder
+        userDTO.setEncryptedPassword(bCryptPasswordEncoder.encode(userDTO.getPassword()));
+
         ModelMapper modelMapper = new ModelMapper();
         modelMapper.getConfiguration().setMatchingStrategy(MatchingStrategies.STRICT);
 
         UserEntity userEntity = modelMapper.map(userDTO, UserEntity.class);
-        userEntity.setEncryptedPassword("EncryptedPassword");
+        // Just to test
+        // userEntity.setEncryptedPassword("EncryptedPassword");
 
         userRepository.save(userEntity);
         UserDTO returnValue = modelMapper.map(userEntity, UserDTO.class);
