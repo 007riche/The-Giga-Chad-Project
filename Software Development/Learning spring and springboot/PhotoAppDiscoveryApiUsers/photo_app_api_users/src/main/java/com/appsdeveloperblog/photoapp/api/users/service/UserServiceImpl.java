@@ -32,8 +32,11 @@ public class UserServiceImpl implements UserService {
 
         UserEntity userEntity = modelMapper.map(userDTO, UserEntity.class);
         userEntity.setEncryptedPassword("EncryptedPassword");
+
         userRepository.save(userEntity);
-        return null;
+        UserDTO returnValue = modelMapper.map(userEntity, UserDTO.class);
+
+        return returnValue;
     }
 
 }

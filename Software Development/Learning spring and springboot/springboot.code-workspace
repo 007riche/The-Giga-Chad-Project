@@ -1,0 +1,22 @@
+{
+	"folders": [
+		{
+			"path": "mobile app ws"
+		},
+		{
+			"path": "photo_app_api_account_management"
+		},
+		{
+			"path": "PhotoAppAPIGateway"
+		},
+		{
+			"path": "PhotoAppDiscoveryApiUsers"
+		},
+		{
+			"path": "PhotoAppDiscoveryService"
+		}
+	],
+	"settings": {
+		"java.configuration.updateBuildConfiguration": "interactive"
+	}
+}
