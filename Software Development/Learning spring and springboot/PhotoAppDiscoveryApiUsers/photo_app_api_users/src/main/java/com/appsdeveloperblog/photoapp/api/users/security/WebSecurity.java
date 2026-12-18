@@ -27,8 +27,9 @@ public class WebSecurity {
 
     @Bean
     protected SecurityFilterChain configure(HttpSecurity httpSecurity) throws Exception {
+
         // To temporarily disable the request forgery
-        httpSecurity.csrf().disable();
+        httpSecurity.csrf(csrf -> csrf.disable());
 
         // To authorize unsecure request at this endpoint (Temporarily)
         httpSecurity.authorizeRequests(requests -> {
@@ -38,10 +39,9 @@ public class WebSecurity {
                         // .requestMatchers(HttpMethod.POST, "/users").permitAll()
                         .requestMatchers(HttpMethod.POST, "/users")
                         .access(
-                                // new WebExpressionAuthorizationManager("hasIpAddress('"+
-                                environment.getProperty("gateway.ip").toString()
-                // + "')")
-                )
+                                "hasIpAddress('" +
+                                        environment.getProperty("gateway.ip")
+                                        + "')")
                         .requestMatchers("/h2-console/**").permitAll()
                         .and()
                         .sessionManagement(management -> management
@@ -52,7 +52,7 @@ public class WebSecurity {
             }
         });
 
-        httpSecurity.headers().frameOptions().disable();
+        httpSecurity.headers(headers -> headers.frameOptions().disable());
 
         return httpSecurity.build();
     }
