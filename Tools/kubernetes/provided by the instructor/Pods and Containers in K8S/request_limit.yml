@@ -1,0 +1,79 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: frontend-1
+spec:
+  # To tolerate the pod or the task running on the control-plane
+  # otherwise, would need 2 nodes cluster at least
+  tolerations:
+    - key: "node-role.kubernetes.io/control-plane"
+      operator: "Exists"
+      effect: "NoSchedule"
+  containers:
+    - name: app
+      image: alpine
+      command: ["sleep", "3600"]
+      resources:
+        requests:
+          memory: "64Mi"
+          cpu: "250m"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: frontend-2
+spec:
+  # To tolerate the pod or the task running on the control-plane
+  # otherwise, would need 2 nodes cluster at least
+  tolerations:
+    - key: "node-role.kubernetes.io/control-plane"
+      operator: "Exists"
+      effect: "NoSchedule"
+  containers:
+    - name: app
+      image: alpine
+      command: ["sleep", "3600"]
+      resources:
+        requests:
+          memory: "64Mi"
+          cpu: "250m"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: frontend-3
+spec:
+  # To tolerate the pod or the task running on the control-plane
+  # otherwise, would need 2 nodes cluster at least
+  tolerations:
+    - key: "node-role.kubernetes.io/control-plane"
+      operator: "Exists"
+      effect: "NoSchedule"
+  containers:
+    - name: app
+      image: alpine
+      command: ["sleep", "3600"]
+      resources:
+        requests:
+          memory: "64Mi"
+          cpu: "250m"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: frontend-4
+spec:
+  # To tolerate the pod or the task running on the control-plane
+  # otherwise, would need 2 nodes cluster at least
+  tolerations:
+    - key: "node-role.kubernetes.io/control-plane"
+      operator: "Exists"
+      effect: "NoSchedule"
+  containers:
+    - name: app
+      image: alpine
+      command: ["sleep", "3600"]
+      resources:
+        requests:
+          memory: "64Mi"
+          cpu: "250m"
