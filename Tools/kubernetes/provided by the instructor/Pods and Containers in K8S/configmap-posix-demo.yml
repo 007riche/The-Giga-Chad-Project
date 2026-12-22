@@ -3,6 +3,12 @@ kind: Pod
 metadata:
   name: configmap-posix-demo
 spec:
+  # To tolerate the pod or the task running on the control-plane
+  # otherwise, would need 2 nodes cluster at least
+  tolerations:
+    - key: "node-role.kubernetes.io/control-plane"
+      operator: "Exists"
+      effect: "NoSchedule"
   containers:
     - name: configmap-posix
       image: anshuldevops/kubernetes-web:1.10.6
