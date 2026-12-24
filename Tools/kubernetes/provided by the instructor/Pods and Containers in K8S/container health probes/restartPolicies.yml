@@ -1,0 +1,52 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: restart-always-pod
+spec:
+  # To tolerate the pod or the task running on the control-plane
+  # otherwise, would need 2 nodes cluster at least
+  tolerations:
+    - key: "node-role.kubernetes.io/control-plane"
+      operator: "Exists"
+      effect: "NoSchedule"
+  restartPolicy: Always
+  containers:
+    - name: app
+      image: alpine
+      command: ["sleep", "20"]
+
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: onfailure-always-pod
+spec:
+  # To tolerate the pod or the task running on the control-plane
+  # otherwise, would need 2 nodes cluster at least
+  tolerations:
+    - key: "node-role.kubernetes.io/control-plane"
+      operator: "Exists"
+      effect: "NoSchedule"
+  restartPolicy: OnFailure
+  containers:
+    - name: app
+      image: alpine
+      command: ["sleep", "20"] # ["sh", "-c", "sleep 20; text unrec command"]
+
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: never-always-pod
+spec:
+  # To tolerate the pod or the task running on the control-plane
+  # otherwise, would need 2 nodes cluster at least
+  tolerations:
+    - key: "node-role.kubernetes.io/control-plane"
+      operator: "Exists"
+      effect: "NoSchedule"
+  restartPolicy: Never
+  containers:
+    - name: app
+      image: alpine
+      command: ["sleep", "20"]
