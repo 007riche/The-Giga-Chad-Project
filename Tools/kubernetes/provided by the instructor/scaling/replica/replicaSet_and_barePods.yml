@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mypod1
+  labels:
+    ## CareFul
+    ## Pod defined outside the replica-set(RS)
+    tier: frontend ### GOT ONE MATCH OF THE RS WORK SET, Pod's management
+    ## is automatically handed over to the RS
+spec:
+  containers:
+    - name: application1
+      image: gcr.io/google-samples/hello-app:1.0
+
+---
+apiVersion: v1
+# ALso a bare pod
+kind: Pod
+metadata:
+  name: mypod2
+  labels:
+    ## CareFul
+    tier: frontend ## Also MATCH the RS's set, same for the management
+spec:
+  containers:
+    - name: application2
+      image: gcr.io/google-samples/hello-app:2.0

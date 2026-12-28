@@ -5,14 +5,14 @@ metadata:
 spec:
   replicas: 3
   selector:
-    app: alipne-box
-  template:
-    metadata:
-      name: alpine
-      labels:
-        app: alipne-box
+    app: alipne-box ##@###### same #######
+  template: #     |
+    metadata: #     |
+      name: alpine #    as
+      labels: #     |
+        app: alipne-box #### This one ###
     spec:
       containers:
-      - name: alpine-box
-        image: alpine
-        command: ["sleep", "3600"]
+        - name: alpine-box
+          image: alpine
+          command: ["sleep", "3600"]

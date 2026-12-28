@@ -1,0 +1,168 @@
+245  kubectl get labels
+  246  kubectl get po --show-kind 
+  247  kubectl get po --show-managed-fields 
+  248  kubectl get po --show-labels 
+  249  kubectl get nodes --show-labels 
+  250  kubectl get nodes --show-labels | grep ssd
+  251  kubectl apply -f  affinity-pod.yaml 
+  252  kubectl get po
+  253  nano-anti-affinity-pod.yaml
+  254  nano anti-affinity-pod.yaml
+  255  kubectl apply -f anti-affinity-pod.yaml 
+  256  kubectl get po
+  257  kubectl describe po nginx-nodeaffinity 
+  258  kubectl get po
+  259  cd pod_allocation/
+  260  ls
+  261  kubectl delete -f affinity-pod.yaml 
+  262  kubectl delete -f anti-affinity-pod.yaml 
+  263  kubectl get po
+  264  cd ../scaling/
+  265  nano replication-manual-rep-controller.yaml
+  266  kubectl apply -f replication-manual-rep-controller.yaml 
+  267  kubectl get pod
+  268  kubectl get pod -o wide
+  269  kubectl get pod 
+  270  kubectl delete pod alipne-box-replicationcontroller-csvzt
+  271  kubectl get pod 
+  272  kubectl get replicationcontrollers 
+  273  kubectl get replicationcontroller/alipne-box-replicationcontroller
+  274  kubectl get pods --help
+  275  kubectl get pods --help | grep node
+  276  kubectl get pods --help | less /node
+  277  kubectl get pods --help | less 
+  278  kubectl scale --replicas=7 replicationcontroller/alipne-box-replicationcontroller 
+  279  kubectl get pods 
+  280  kubectl get pods -o wide
+  281  kubectl describe  replicationcontroller/alipne-box-replicationcontroller 
+  282  kubectl get  replicationcontroller/alipne-box-replicationcontroller 
+  283  kubectl scale --replicas=1 replicationcontroller/alipne-box-replicationcontroller 
+  284  kubectl get  replicationcontroller/alipne-box-replicationcontroller 
+  285  kubectl get pods -o wide
+  286  kubectl delete -f replication-manual-rep-controller.yaml 
+  287  kubectl get po
+  288  kubectl get no
+  289  ls
+  290  cd scaling/
+  291  ls
+  292  nano matching_bare_pod_and_replica_set.yaml
+  293  nano example_of_replica_set.yaml
+  294  kubectl apply -f matching_bare_pod_and_replica_set.yaml 
+  295  kubectl get pod
+  296  kubectl describe pod mypod1
+  297  kubectl apply -f example_of_replica_set.yaml 
+  298  kubectl scale replicaset/myapp-replicas --replicas=1
+  299  kubectl scale replicaset/myapp-replicas --replicas=10
+  300  kubectl scale replicaset/myapp-replicas --replicas=1
+  301  kubectl apply -f matching_bare_pod_and_replica_set.yaml 
+  302  kubectl describe po mypod&
+  303  fg
+  304  fg1
+  305  fg 1
+  306  fg %1
+  307  kubectl describe po mypod1
+  308  kubectl describe po mypod
+  309  kubectl get --all
+  310  kubectl get --help
+  311  nano  example_of_replica_set.yaml 
+  312  kubectl get all
+  313  kubectl get all -A --show-labels | awk -W dump
+  314  kubectl get all -A --show-labels 
+  315  man awk
+  316  kubectl get all -A --show-labels | awk 
+  317  kubectl get all -A --show-labels | awk '{print $3}'
+  318  kubectl get all -A --show-labels | awk '{print $col["LABELS"]}'
+  319  kubectl get all -A --show-labels | cut -f LABELS
+  320  kubectl get all -A --show-labels | cut -f "LABELS"
+  321  mkdir deployment
+  322  cd deployment
+  323  nano example_of_deployment.yaml
+  324  kubectl apply -f example_of_deployment.yaml 
+  325  kubectl rollout status deployment chef-deployment-server 
+  326  kubectl get deployment/chef-deployment-server 
+  327  kubectl describe deployment chef-deployment-server 
+  328  kubectl get rs/chef-deployment-server-dd9494488 
+  329  kubectl describe rs/chef-deployment-server-dd9494488 
+  330  kubectl describe deployment chef-deployment-server 
+  331  kubectl rollout status deployment chef-deployment-server 
+  332  kubectl delete -f example_of_deployment.yaml 
+  333  kubectl get deployments.apps 
+  334  kubectl get pod --show-labels 
+  335  nano example_of_deployment.yaml
+  336  kubectl apply -f example_of_deployment.yaml 
+  337  kubectl rollout status deployment/chef-deployment-server 
+  338  kubectl get pod --show-labels 
+  339  kubectl get pod 
+  340  kubectl get pod chef-deployment-server-7479d44dc7-cnt7p
+  341  kubectl describe pod chef-deployment-server-7479d44dc7-cnt7p
+  342  nano example_of_deployment.yaml
+  343  kubectl get pod 
+  344  kubectl rollout status deployment/chef-deployment-server 
+  345  kubectl delete -f example_of_deployment.yaml 
+  346  kubectl get pod 
+  347  kubectl apply -f example_of_deployment.yaml 
+  348  kubectl rollout status deployment/chef-deployment-server 
+  349  kubectl get pod 
+  350  kubectl get po -o wide -w
+  351  kubectl get po -o wide 
+  352  kubectl get po 
+  353  kubectl get po -a
+  354  kubectl get po --all
+  355  kubectl get po --help
+  356  kubectl get po 
+  357  kubectl get po -w
+  358  awk
+  359  awk -w dump
+  360  awk -W dump
+  361  kubectl ld
+  362  ll
+  363  cd scaling/
+  364  ll
+  365  cd deployment/
+  366  ll
+  367  kubectl get res
+  368  kubectl get rs
+  369  kubectl get pods --show-labels 
+  370  kubectl get de
+  371  kubectl get deploy
+  372  kubectl get deplo
+  373  kubectl get dep
+  374  kubectl describe po chef-deployment-server-8f7479664-4gw4r
+  375  kubectl set image deployment/chef-deployment-server  chef-server-container=ansible/ansible:ubuntu1404
+  376  kubectl rollout status deployment/chef-deployment-server 
+  377  kubectl get pods --show-labels 
+  378  kubectl describe po chef-deployment-server-85df4d7b6c-9ss4l
+  379  kubectl rollout history deployment chef-deployment-server 
+  380  kubectl rollout undo deployment/chef-deployment-server --help
+  381  kubectl rollout undo deployment/chef-deployment-server --to-revision=1
+  382  kubectl get pod
+  383  kubectl describe deployment chef-deployment-server 
+  384  kubectl rollout history deployment/chef-deployment-server 
+  385  kubectl edit deployment/chef-deployment-server 
+  386  kubectl config explain
+  387  kubectl config --help
+  388  kubectl config current-context
+  389  cd 
+  390  ll
+  391  nano .bashrc 
+  392  kubectl edit deployment/chef-deployment-server 
+  393  hepl
+  394  help
+  395  ssh devicenulle@kube-master-node
+  396  nano .bashrc 
+  397  cd scaling/deployment/
+  398  kubectl edit deployment/chef-deployment-server 
+  399  cd
+  400  source .bashrc 
+  401  kubectl edit deployment/chef-deployment-server 
+  402  kubectl rollout pause deployment/chef-deployment-server 
+  403  kubectl set --help
+  404  kubectl set resources --help
+  405  kubectl describe deployment/chef-deployment-server 
+  406  kubectl set resources deployment/chef-deployment-server -c=chef-server-container --limits=memory=350Mi
+  407  kubectl rollout status deployment/chef-deployment-server 
+  408  kubectl rollout history deployment/chef-deployment-server 
+  409  kubectl rollout resume deployment/chef-deployment-server 
+  410  kubectl rollout history deployment/chef-deployment-server 
+  411  kubectl describe deployment/chef-deployment-server 
+  412  kubectl scale deployment/chef-deployment-server --replicas=7
